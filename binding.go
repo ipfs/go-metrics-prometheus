@@ -128,7 +128,7 @@ func (c *creator) Summary(opts metrics.SummaryOpts) metrics.Summary {
 	if err != nil {
 		if registered, ok := err.(pro.AlreadyRegisteredError); ok {
 			if existing, ok := registered.ExistingCollector.(pro.Summary); ok {
-				log.Warn("using existing prometheus collector: %s", c.name)
+				log.Warnf("using existing prometheus collector: %s", c.name)
 				return existing
 			}
 		}
